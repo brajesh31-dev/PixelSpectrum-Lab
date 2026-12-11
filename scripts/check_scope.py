@@ -8,7 +8,7 @@ paths=subprocess.check_output(["git","ls-files","-z"],cwd=ROOT).decode().split("
 bad=[];links=0
 for item in filter(None,paths):
     p=ROOT/item
-    if p.suffix.lower() not in {".m",".md",".js",".mjs",".json",".html",".css",".svg",".xml",".txt",".py",".yml",".yaml"} and item not in {".gitignore","LICENSE"}:
+    if p.suffix.lower() not in {".m",".md",".js",".mjs",".json",".html",".css",".svg",".xml",".txt",".py",".yml",".yaml"} and item not in {".gitignore","LICENSE","CITATION.cff"}:
         bad.append(item)
     if any(part.lower() in {"vendor","data","outputs","recordings","digital-image-processing-master"} for part in Path(item).parts):
         bad.append(item)
