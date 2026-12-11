@@ -1,0 +1,47 @@
+name: CodeQL
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      security-events: write
+      actions: read
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [javascript-typescript, python, actions]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: github/codeql-action/init@v4
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: none
+      - uses: github/codeql-action/analyze@v4
+        with:
+          output: ${{ runner.temp }}/sarif
+          category: '/language:${{ matrix.language }}'
+      - name: Check current SARIF findings
+        run: |
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          files=list((Path(os.environ["RUNNER_TEMP"])/"sarif").rglob("*.sarif"))
+          assert files,"Missing SARIF"
+          runs=[r for f in files for r in json.loads(f.read_text())["runs"]]
+          assert runs,"Missing analysis runs"
+          results=[r for run in runs for r in run.get("results",[]) if r.get("kind") not in ("pass","notApplicable")]
+          print("Current SARIF findings:",len(results))
+          for r in results: print(r.get("ruleId"),r.get("locations"))
+          assert not results,"Review findings before release"
+          PY
