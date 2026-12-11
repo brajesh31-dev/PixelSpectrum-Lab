@@ -2,7 +2,7 @@
 
 ## Staged client-only showcase
 
-Run `python scripts/build_pages.py /path/to/fresh/output`. Exactly eight files are produced: index.html, style.css, studio.js, algorithms.js, logo.svg, robots.txt, sitemap.xml and build-info.json. The builder copies only named first-party files and records the exact Git SHA. It excludes MATLAB source, test scripts, archive files, reports, user images, native binaries and all repository metadata.
+Run `python scripts/build_pages.py /path/to/fresh/output`. Exactly nine files are produced: index.html, style.css, studio.js, algorithms.js, logo.svg, robots.txt, sitemap.xml, LICENSE and build-info.json. The MIT permission notice is included with the distributed software. The builder copies only named first-party files and records the exact Git SHA. It excludes MATLAB source, test scripts, archive files, reports, user images, native binaries and all repository metadata.
 
 The planned URL is https://brajesh31-dev.github.io/PixelSpectrum-Lab/. The public template uses relative assets and a canonical project-subpath URL. A project-local robots.txt is not the host-root crawler policy. Indexing and search rank are not guaranteed.
 
@@ -20,4 +20,4 @@ Use the exact About description and topics via repository administration. The pl
 
 ## Publication
 
-Required: exact-SHA numerical/browser/security checks; exact-SHA live verification; reviewed dependency PRs; review of native alerts and branch protection; source and asset rights review; explicit release authorization. Do not publish supplied archive code, report or images. Do not claim MIT or other license unless validly authorized. A GitHub release automatically exposes source ZIP/tar archives for its tag; inspect the complete distribution tree, not just an attached Pages artifact. No release or tag is authorized by this document. MATLAB execution, physical mobile devices, screen readers and native dependency audit remain separate verification gaps.
+Required: exact-SHA numerical/browser/security checks; exact-SHA live verification; reviewed dependency PRs; review of native alerts and branch protection; source and asset rights review; explicit release authorization. Do not publish supplied archive code, report or images. The independently authored software is MIT-licensed; the supplied archive remains unlicensed and excluded. Preserve [LICENSE](../LICENSE) and applicable notices. A GitHub release automatically exposes source ZIP/tar archives for its tag; inspect the complete distribution tree, not just an attached Pages artifact. No release or tag is authorized by this document. MATLAB execution, physical mobile devices, screen readers and native dependency audit remain separate verification gaps.
