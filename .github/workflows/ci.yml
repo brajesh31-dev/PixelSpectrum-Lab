@@ -1,0 +1,26 @@
+name: Lab CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  octave:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Install GNU Octave
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends octave
+          octave --version
+      - name: Execute numerical regressions
+        run: octave --no-gui --quiet --eval "addpath('tests'); run_tests();"
+      - name: Execute complete lab
+        run: octave --no-gui --quiet --eval "r=run_lab(); assert(r.compression.png_exact); disp(r.compression);"
