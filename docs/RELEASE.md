@@ -8,7 +8,7 @@ The planned URL is https://brajesh31-dev.github.io/PixelSpectrum-Lab/. The publi
 
 ## Administrative steps
 
-In repository Settings > Pages, choose GitHub Actions as the source. Do not deploy the repository root. Keep visibility unchanged. Restrict the github-pages deployment environment to main and apply appropriate reviewer rules. Once Lab CI, CodeQL, dependency audit and secret scan pass on the exact current main SHA, dispatch Publish client-only Pages. The workflow stages and tests the allowlist, publishes only that artifact and checks the live SHA in Chromium desktop/mobile. Do not claim live deployment or set the homepage until the verify job passes.
+In repository Settings > Pages, choose GitHub Actions as the source. Do not deploy the repository root. Keep visibility unchanged. Restrict the github-pages deployment environment to main and apply appropriate reviewer rules. Publish client-only Pages runs on main pushes or manual dispatch. It waits for successful Lab CI, CodeQL, dependency audit and secret scan on that exact SHA and refuses stale main commits. The workflow stages and tests the allowlist, publishes only that artifact and checks the live SHA in Chromium desktop/mobile. Do not claim live deployment or set the homepage until the verify job passes.
 
 ## Proposed About
 
@@ -18,6 +18,10 @@ Proposed topics: matlab, gnu-octave, digital-image-processing, image-processing,
 
 Use the exact About description and topics via repository administration. The planned homepage is the Pages URL above only after verification.
 
+## Automatic source archive verification
+
+On pushes to main, Lab CI retrieves GitHub-generated ZIP and tar.gz archives for the checked-out SHA. It compares every file path and SHA-256 digest with the committed Git tree, requires regular files and the MIT notice naming Brajesh Kumar, rejects known supplied-material paths and compares against SHA-256 fingerprints of all 51 files in the private original archive. No supplied bytes are included. The fingerprint check detects exact copies, not modified or embedded content; provenance review remains necessary. Run `python scripts/check_source_archives.py` on the exact public candidate with network access. The resulting archive inspection must pass before publishing a tag for that SHA.
+
 ## Publication
 
-Required: exact-SHA numerical/browser/security checks; exact-SHA live verification; reviewed dependency PRs; review of native alerts and branch protection; source and asset rights review; explicit release authorization. Do not publish supplied archive code, report or images. The independently authored software is MIT-licensed; the supplied archive remains unlicensed and excluded. Preserve [LICENSE](../LICENSE) and applicable notices. A GitHub release automatically exposes source ZIP/tar archives for its tag; inspect the complete distribution tree, not just an attached Pages artifact. No release or tag is authorized by this document. MATLAB execution, physical mobile devices, screen readers and native dependency audit remain separate verification gaps.
+Required: exact-SHA numerical/browser/security checks; exact-SHA live verification; reviewed dependency PRs; review of native alerts and branch protection; source and asset rights review; explicit release authorization. Do not publish supplied archive code, report or images. The independently authored software is MIT-licensed; the supplied archive remains unlicensed and excluded. Preserve [LICENSE](../LICENSE) and applicable notices. A GitHub release automatically exposes source ZIP/tar archives for its tag; inspect the complete distribution tree, not just an attached Pages artifact. Before tagging, run the source-archive check on exact main, inspect the rights boundaries and confirm publication authorization. The user has requested the first release only after these gates pass. MATLAB execution, physical mobile devices, screen readers and native dependency audit remain separate verification gaps.
