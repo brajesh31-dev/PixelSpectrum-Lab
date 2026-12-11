@@ -95,7 +95,7 @@ python -m http.server 8000 --bind 127.0.0.1
 
 Open http://localhost:8000/web/. Choose an experiment, adjust its parameter and run it. Compare input and output, inspect the histogram and numerical metrics, reset the procedural sample or select a trusted local image. Export the processed preview as PNG.
 
-The public GitHub Pages URL is planned at https://brajesh31-dev.github.io/PixelSpectrum-Lab/. Availability requires an exact-SHA deployment and live verification; the site is not yet claimed live.
+GitHub Pages is enabled; the intended public URL is https://brajesh31-dev.github.io/PixelSpectrum-Lab/. Availability requires an exact-SHA deployment and live verification; the site is not yet claimed live.
 
 ## Engineering architecture
 
@@ -216,9 +216,9 @@ Use synthetic fixtures when reporting errors. Include the exact runtime, command
 
 ## License and provenance
 
-The independent software and associated documentation are licensed under the [MIT License](LICENSE). Maintainer: **Brajesh Kumar**. The contributor notice preserves attribution without claiming authorship of the supplied archive or standard mathematical algorithms. The original unlicensed archive, report, photos and textbook figures are not included and are not covered by this license. See [NOTICE.md](NOTICE.md).
+The independent software and associated documentation are licensed under the [MIT License](LICENSE). Maintainer: **Brajesh Kumar**. The MIT copyright notice names Brajesh Kumar for independently authored work. The attribution notice does not claim authorship of the supplied archive or standard mathematical algorithms. The original unlicensed archive, report, photos and textbook figures are not included and are not covered by this license. See [NOTICE.md](NOTICE.md).
 
-No tag or release has yet been published. Final publication requires exact-SHA checks, live verification, review of the complete source distribution and authorization. Existing code licensing does not establish rights to external material.
+No tag or release has yet been published. Final publication requires exact-SHA checks, live verification, inspection of GitHub-generated ZIP and tar.gz source archives against the exact Git tree and excluded-material fingerprints, review of provenance and authorization. Existing code licensing does not establish rights to external material.
 
 <div align="center">
 
