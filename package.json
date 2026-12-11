@@ -1,0 +1,1 @@
+{"name":"pixelspectrum-lab","private":true,"type":"module","scripts":{"test":"node scripts/browser_math.mjs"}}
