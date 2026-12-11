@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 350" width="1200" height="350" role="img" aria-labelledby="t d">
+<title id="t">PixelSpectrum-Lab — Transform. Analyze. Visualize.</title><desc id="d">Original geometric illustration of a pixel grid transforming into spectral bands.</desc>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#090c19"/><stop offset="1" stop-color="#24234b"/></linearGradient><linearGradient id="s" x2="1" y2="0"><stop stop-color="#818cf8"/><stop offset=".5" stop-color="#38bdf8"/><stop offset="1" stop-color="#2dd4bf"/></linearGradient><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#dbeafe" stroke-opacity=".06"/></pattern></defs>
+<rect width="1200" height="350" rx="24" fill="url(#bg)"/><rect width="1200" height="350" rx="24" fill="url(#grid)"/>
+<text x="49" y="55" font-size="15" font-family="Arial,sans-serif" font-weight="bold" letter-spacing="3" fill="#a5b4fc">DIGITAL IMAGE PROCESSING / COMPUTATIONAL LAB</text>
+<text x="44" y="147" font-size="64" font-weight="bold" font-family="Arial,sans-serif" fill="#f1f5f9">Pixel<tspan fill="#a5b4fc">Spectrum</tspan><tspan font-size="40">-Lab</tspan></text>
+<text x="49" y="194" font-size="29" font-family="Arial,sans-serif" fill="#dbeafe">Transform. Analyze. Visualize.</text>
+<text x="49" y="233" font-size="17" font-family="Arial,sans-serif" fill="#b8c5dd">MATLAB-first · Numerical experiments · Client-only studio</text>
+<rect x="49" y="267" width="160" height="30" rx="15" fill="#303665"/><text x="129" y="286" font-family="Arial,sans-serif" font-size="12" text-anchor="middle" fill="#e0e7ff">8 EXPERIMENT AREAS</text><rect x="222" y="267" width="162" height="30" rx="15" fill="#173e51"/><text x="303" y="286" font-family="Arial,sans-serif" font-size="12" text-anchor="middle" fill="#c6f5ff">17 BROWSER CHOICES</text>
+<rect x="824" y="40" width="326" height="270" rx="20" fill="#10192c" stroke="#414f79"/>
+<rect x="850" y="67" width="21" height="21" rx="3" fill="#818cf8" opacity="0.35"/>
+<rect x="875" y="67" width="21" height="21" rx="3" fill="#38bdf8" opacity="0.47"/>
+<rect x="900" y="67" width="21" height="21" rx="3" fill="#2dd4bf" opacity="0.59"/>
+<rect x="925" y="67" width="21" height="21" rx="3" fill="#a78bfa" opacity="0.71"/>
+<rect x="950" y="67" width="21" height="21" rx="3" fill="#f472b6" opacity="0.83"/>
+<rect x="975" y="67" width="21" height="21" rx="3" fill="#fbbf24" opacity="0.95"/>
+<rect x="850" y="92" width="21" height="21" rx="3" fill="#38bdf8" opacity="0.35"/>
+<rect x="875" y="92" width="21" height="21" rx="3" fill="#2dd4bf" opacity="0.47"/>
+<rect x="900" y="92" width="21" height="21" rx="3" fill="#a78bfa" opacity="0.59"/>
+<rect x="925" y="92" width="21" height="21" rx="3" fill="#f472b6" opacity="0.71"/>
+<rect x="950" y="92" width="21" height="21" rx="3" fill="#fbbf24" opacity="0.83"/>
+<rect x="975" y="92" width="21" height="21" rx="3" fill="#818cf8" opacity="0.95"/>
+<rect x="850" y="117" width="21" height="21" rx="3" fill="#2dd4bf" opacity="0.35"/>
+<rect x="875" y="117" width="21" height="21" rx="3" fill="#a78bfa" opacity="0.47"/>
+<rect x="900" y="117" width="21" height="21" rx="3" fill="#f472b6" opacity="0.59"/>
+<rect x="925" y="117" width="21" height="21" rx="3" fill="#fbbf24" opacity="0.71"/>
+<rect x="950" y="117" width="21" height="21" rx="3" fill="#818cf8" opacity="0.83"/>
+<rect x="975" y="117" width="21" height="21" rx="3" fill="#38bdf8" opacity="0.95"/>
+<rect x="850" y="142" width="21" height="21" rx="3" fill="#a78bfa" opacity="0.35"/>
+<rect x="875" y="142" width="21" height="21" rx="3" fill="#f472b6" opacity="0.47"/>
+<rect x="900" y="142" width="21" height="21" rx="3" fill="#fbbf24" opacity="0.59"/>
+<rect x="925" y="142" width="21" height="21" rx="3" fill="#818cf8" opacity="0.71"/>
+<rect x="950" y="142" width="21" height="21" rx="3" fill="#38bdf8" opacity="0.83"/>
+<rect x="975" y="142" width="21" height="21" rx="3" fill="#2dd4bf" opacity="0.95"/>
+<rect x="850" y="167" width="21" height="21" rx="3" fill="#f472b6" opacity="0.35"/>
+<rect x="875" y="167" width="21" height="21" rx="3" fill="#fbbf24" opacity="0.47"/>
+<rect x="900" y="167" width="21" height="21" rx="3" fill="#818cf8" opacity="0.59"/>
+<rect x="925" y="167" width="21" height="21" rx="3" fill="#38bdf8" opacity="0.71"/>
+<rect x="950" y="167" width="21" height="21" rx="3" fill="#2dd4bf" opacity="0.83"/>
+<rect x="975" y="167" width="21" height="21" rx="3" fill="#a78bfa" opacity="0.95"/>
+<rect x="850" y="192" width="21" height="21" rx="3" fill="#fbbf24" opacity="0.35"/>
+<rect x="875" y="192" width="21" height="21" rx="3" fill="#818cf8" opacity="0.47"/>
+<rect x="900" y="192" width="21" height="21" rx="3" fill="#38bdf8" opacity="0.59"/>
+<rect x="925" y="192" width="21" height="21" rx="3" fill="#2dd4bf" opacity="0.71"/>
+<rect x="950" y="192" width="21" height="21" rx="3" fill="#a78bfa" opacity="0.83"/>
+<rect x="975" y="192" width="21" height="21" rx="3" fill="#f472b6" opacity="0.95"/>
+<rect x="1014" y="185" width="9" height="20" rx="3" fill="url(#s)"/>
+<rect x="1027" y="160" width="9" height="45" rx="3" fill="url(#s)"/>
+<rect x="1040" y="127" width="9" height="78" rx="3" fill="url(#s)"/>
+<rect x="1053" y="80" width="9" height="125" rx="3" fill="url(#s)"/>
+<rect x="1066" y="110" width="9" height="95" rx="3" fill="url(#s)"/>
+<rect x="1079" y="141" width="9" height="64" rx="3" fill="url(#s)"/>
+<rect x="1092" y="170" width="9" height="35" rx="3" fill="url(#s)"/>
+<rect x="1105" y="189" width="9" height="16" rx="3" fill="url(#s)"/>
+<path d="M850 250H1123" stroke="#6578a7" stroke-width="1"/><text x="850" y="278" font-family="Arial,sans-serif" font-size="13" letter-spacing="2" fill="#a5b4fc">SPATIAL → FREQUENCY</text>
+</svg>
