@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use the independently authored PixelSpectrum-Lab software, please cite this repository."
+title: PixelSpectrum-Lab
+type: software
+authors:
+  - given-names: Brajesh
+    family-names: Kumar
+repository-code: "https://github.com/brajesh31-dev/PixelSpectrum-Lab"
+license: MIT
