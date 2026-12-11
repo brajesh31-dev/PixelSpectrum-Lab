@@ -6,4 +6,4 @@ The new implementation was independently authored for the requested eight genera
 
 Maintainer: Brajesh Kumar. This is project maintenance attribution, not a claim that the archive or standard algorithms were invented by the maintainer. Preserve any valid third-party notices if approved external material is ever introduced.
 
-No license is assigned by this record. Do not add an archive-derived file or public release that includes uncleared material. A tracked-path check supplements, but cannot replace, human rights review. Review the exact source tree and automatic GitHub source archives before any future release. See [release gates](RELEASE.md).
+The [MIT license](../LICENSE) covers the independently authored project software and associated documentation, not the supplied archive. See the [attribution notice](../NOTICE.md). Do not add an archive-derived file or public release that includes uncleared material. A tracked-path check supplements, but cannot replace, human rights review. Review the exact source tree and automatic GitHub source archives before any future release. See [release gates](RELEASE.md).
