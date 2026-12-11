@@ -1,6 +1,6 @@
 # Proposed v0.1.0 — PixelSpectrum-Lab preview
 
-Draft only. Not a release, tag, published attachment or license grant.
+Draft only. Not a release, tag or published attachment. The separate MIT license applies to the independent implementation.
 
 Maintained by Brajesh Kumar.
 
@@ -18,9 +18,9 @@ Staged Chromium checks at 1440×900 and 390×844 passed all 17 operations, local
 
 ## Publication restrictions
 
-The eight-file Pages artifact consists of index.html, style.css, studio.js, algorithms.js, logo.svg, robots.txt, sitemap.xml and build-info.json. GitHub Pages was not enabled at the reviewed checkpoint; live deployment and exact-SHA browser verification remain necessary. The intended URL is https://brajesh31-dev.github.io/PixelSpectrum-Lab/.
+The updated nine-file Pages artifact consists of index.html, style.css, studio.js, algorithms.js, logo.svg, robots.txt, sitemap.xml, LICENSE and build-info.json. The earlier verified checkpoint used eight files; the new artifact requires fresh checks. GitHub Pages was not enabled at the reviewed checkpoint; live deployment and exact-SHA browser verification remain necessary. The intended URL is https://brajesh31-dev.github.io/PixelSpectrum-Lab/.
 
-The supplied Image.zip, all archive MATLAB source, report, photographs, textbook figures and outputs are excluded and must not be distributed. The current main tree contains only the new implementation, documentation, original vector branding and supporting infrastructure; a path inventory alone is not a rights determination. Preserve valid attribution and obtain explicit rights and publication clearance for the entire proposed source distribution before tagging. GitHub automatically generates source archives; attaching only the eight-file Pages bundle does not narrow those archives. No license is granted and no release is authorized here. See [provenance](PROVENANCE.md) and [release gates](RELEASE.md).
+The supplied Image.zip, all archive MATLAB source, report, photographs, textbook figures and outputs are excluded and must not be distributed. The current main tree contains only the new implementation, documentation, original vector branding and supporting infrastructure; a path inventory alone is not a rights determination. Preserve valid attribution and obtain explicit rights and publication clearance for the entire proposed source distribution before tagging. GitHub automatically generates source archives; attaching only the eight-file Pages bundle does not narrow those archives. The [MIT license](../LICENSE) covers the new independent implementation only. No release is authorized here. See [provenance](PROVENANCE.md) and [release gates](RELEASE.md).
 
 ## Remaining gates
 
