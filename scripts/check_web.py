@@ -34,6 +34,8 @@ def verify(browser,url,sha,width,height):
     assert context.request.get(url+"build-info.json",max_redirects=0).json()=={"commit":sha,"scope":"client-only"}
     for name in FILES:
         assert context.request.get(url+name,max_redirects=0).ok,name
+    license_text=context.request.get(url+"LICENSE",max_redirects=0).text()
+    assert license_text==(Path(__file__).resolve().parents[1]/"LICENSE").read_text(), "Deployed license notice differs"
     page.keyboard.press("Tab")
     expect(page.locator(".skip")).to_be_focused()
     page.keyboard.press("Enter")
