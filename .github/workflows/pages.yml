@@ -1,5 +1,7 @@
 name: Publish client-only Pages
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
@@ -10,7 +12,7 @@ jobs:
   build:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     permissions:
       contents: read
       actions: read
@@ -22,11 +24,25 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          for workflow in ci.yml codeql.yml dependency-audit.yml secret-scan.yml; do
-            result=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$workflow/runs?head_sha=$GITHUB_SHA&event=push&per_page=1" --jq '.workflow_runs[0].conclusion // "missing"')
-            echo "$workflow: $result"
-            test "$result" = success || exit 1
+          set -euo pipefail
+          for attempt in $(seq 1 60); do
+            current=$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq '.sha')
+            test "$current" = "$GITHUB_SHA" || { echo "Candidate is no longer main"; exit 1; }
+            ready=true
+            for workflow in ci.yml codeql.yml dependency-audit.yml secret-scan.yml; do
+              result=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$workflow/runs?head_sha=$GITHUB_SHA&event=push&per_page=1" --jq '.workflow_runs[0].conclusion // "pending"')
+              echo "$workflow: $result"
+              case "$result" in
+                success) ;;
+                pending) ready=false ;;
+                *) echo "Required gate did not succeed"; exit 1 ;;
+              esac
+            done
+            if "$ready"; then exit 0; fi
+            sleep 15
           done
+          echo "Timed out waiting for exact-SHA checks"
+          exit 1
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
@@ -42,12 +58,17 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
+      contents: read
       pages: write
       id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - name: Confirm candidate is still main before deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: test "$(gh api \"repos/$GITHUB_REPOSITORY/commits/main\" --jq '.sha')" = "$GITHUB_SHA"
       - uses: actions/deploy-pages@v4
         id: deployment
   verify:
