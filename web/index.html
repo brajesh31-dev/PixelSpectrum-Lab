@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="PixelSpectrum-Lab: eight interactive image-processing experiments with procedural samples, local image input and numerical comparisons.">
+<meta name="author" content="Brajesh Kumar">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; media-src 'none'; worker-src 'none'">
+<link rel="canonical" href="https://brajesh31-dev.github.io/PixelSpectrum-Lab/">
+<meta property="og:title" content="PixelSpectrum-Lab — Image Processing Laboratory">
+<meta property="og:description" content="Explore eight client-only image-processing experiments using original procedural images.">
+<meta property="og:url" content="https://brajesh31-dev.github.io/PixelSpectrum-Lab/">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<title>PixelSpectrum-Lab — Image Processing Laboratory</title>
+<script type="module" src="studio.js"></script>
+</head>
+<body>
+<a class="skip" href="#workspace">Skip to workspace</a>
+<header><div class="brand"><img src="logo.svg" alt="" width="48" height="48"><div><span class="eyebrow">PIXELSPECTRUM / LAB</span><h1>Transform. Analyze. Visualize.</h1><p>MATLAB-first project · Independent browser implementation · Brajesh Kumar</p></div></div><span class="tag">LOCAL PROCESSING</span></header>
+<main>
+<aside aria-label="Experiment settings">
+<h2>Experiment modules</h2>
+<label for="operation">Choose experiment</label>
+<select id="operation">
+<optgroup label="01 · Fundamentals"><option value="gray">Grayscale</option><option value="rotate">Rotate 90°</option></optgroup>
+<optgroup label="02 · Enhancement"><option value="log">Log normalization</option><option value="gaussian">Gaussian comparison</option><option value="gamma">Gamma correction</option></optgroup>
+<optgroup label="03 · Segmentation"><option value="threshold">Binary threshold</option><option value="sobel">Sobel edges</option></optgroup>
+<optgroup label="04 · Morphology"><option value="dilate">Dilation</option><option value="erode">Erosion</option></optgroup>
+<optgroup label="05 · Frequency"><option value="spectrum">FFT spectrum</option><option value="roundtrip">FFT round trip</option><option value="lowpass">FFT low-pass</option></optgroup>
+<optgroup label="06 · Color"><option value="red">Red channel</option><option value="green">Green channel</option><option value="blue">Blue channel</option></optgroup>
+<optgroup label="07 · Compression"><option value="compression">PNG / JPEG comparison</option></optgroup>
+<optgroup label="08 · Features"><option value="template">Template matching</option></optgroup>
+</select>
+<label for="parameter">Parameter <output id="value">—</output></label><input id="parameter" type="range" min="1" max="100" value="40">
+<button id="apply">Run experiment</button>
+<hr>
+<h2>Image source</h2>
+<button id="sample">Reset procedural sample</button>
+<label for="upload">Optional local PNG, JPEG or WebP (max 8 MB)</label>
+<input id="upload" type="file" accept="image/png,image/jpeg,image/webp">
+<p>Images are resized to a 128 × 128 analysis grid. No uploads, accounts or remote processing. Transparent pixels are composited onto white.</p>
+<button id="export">Export processed PNG</button>
+</aside>
+<section id="workspace" tabindex="-1" aria-label="Results">
+<div class="heading"><div><span class="eyebrow">IMAGE ANALYSIS</span><h2 id="experiment">Grayscale</h2></div><span class="tag">128 × 128</span></div>
+<div class="pair"><figure><figcaption>Input</figcaption><canvas id="original" width="128" height="128" role="img" aria-label="Original image preview"></canvas></figure><figure><figcaption>Output</figcaption><canvas id="processed" width="128" height="128" role="img" aria-label="Processed image preview"></canvas></figure></div>
+<div id="comparison" hidden><h3>Gaussian comparison — wider sigma</h3><canvas id="secondary" width="128" height="128" role="img" aria-label="Second Gaussian output"></canvas></div>
+<section class="metrics"><h3>Experiment measurements</h3><p id="metrics">—</p><canvas id="histogram" width="256" height="80" role="img" aria-label="Output grayscale histogram"></canvas><p id="histogram-summary"></p></section>
+<p id="status" role="status" aria-live="polite">Preparing procedural sample.</p>
+</section>
+</main>
+<footer><span>Original procedural fixtures · Browser calculations are JavaScript, not MATLAB.</span><a href="https://github.com/brajesh31-dev/PixelSpectrum-Lab">Repository and MATLAB lab</a></footer>
+</body></html>
