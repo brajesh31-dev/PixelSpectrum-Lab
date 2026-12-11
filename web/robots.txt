@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /PixelSpectrum-Lab/
+Sitemap: https://brajesh31-dev.github.io/PixelSpectrum-Lab/sitemap.xml
