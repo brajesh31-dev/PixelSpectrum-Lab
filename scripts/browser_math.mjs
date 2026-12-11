@@ -1,0 +1,16 @@
+import assert from "node:assert/strict";
+import {N,sample,gray,rgb,gaussian,spatial,frequency,match,mse} from "../web/algorithms.js";
+const a=sample(),g=gray(a);
+assert.equal(a.length,N*N*3);
+assert.deepEqual(a,sample());
+const rec=frequency(g,"roundtrip",.15);
+assert.ok(Math.max(...g.map((v,i)=>Math.abs(v-rec[i])))<1e-12);
+assert.ok(frequency(new Float64Array(N*N),"spectrum",.1).every(v=>v===0));
+const impulse=new Float64Array(N*N*3);impulse.fill(1,3*(64*N+64),3*(64*N+64)+3);
+const p=gaussian(impulse,.7),q=gaussian(impulse,1.8);
+assert.ok(p[3*(64*N+64)]>q[3*(64*N+64)]);
+assert.ok(mse(p,q)>0);
+assert.ok(gaussian(new Float64Array(N*N*3).fill(.4),1.3).every(v=>Math.abs(v-.4)<1e-12));
+assert.equal(spatial(gray(impulse),"dilate",.5).reduce((s,v)=>s+v,0),9);
+const m=match(g);assert.equal(m.x,m.sourceX);assert.equal(m.y,m.sourceY);assert.equal(m.cost,0);
+console.log("PASS browser numerical regressions: FFT, Gaussian, morphology, template");
