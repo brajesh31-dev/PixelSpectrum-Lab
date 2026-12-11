@@ -41,6 +41,9 @@ jobs:
       - run: node scripts/browser_math.mjs
       - run: python -m compileall -q scripts
       - run: python scripts/check_scope.py
+      - name: Inspect GitHub automatic source archives
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: python scripts/check_source_archives.py
       - run: python -m pip install -r requirements-test.txt
       - run: python -m playwright install --with-deps chromium
       - run: python scripts/check_web.py
