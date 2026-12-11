@@ -66,9 +66,11 @@ def verify(browser,url,sha,width,height):
         data=path.read_bytes()
         assert data.startswith(b"\x89PNG\r\n\x1a\n")
         assert int.from_bytes(data[16:20],"big")==128 and int.from_bytes(data[20:24],"big")==128
+        before=page.locator("#original").evaluate("(c)=>c.toDataURL()")
         page.locator("#upload").set_input_files(str(path))
         expect(page.locator("#status")).to_have_text("Experiment complete.")
         expect(page.locator("#export")).to_be_enabled()
+        assert page.locator("#original").evaluate("(c)=>c.toDataURL()") != before
     page.locator("#sample").tap()
     expect(page.locator("#status")).to_have_text("Experiment complete.")
     assert page.locator("#status").get_attribute("role")=="status"
