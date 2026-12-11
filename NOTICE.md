@@ -1,6 +1,6 @@
 # Attribution and distribution notice
 
-PixelSpectrum-Lab is maintained by Brajesh Kumar. The MIT license applies to the independently authored software and associated documentation in this repository for which the project can grant rights. The copyright notice identifies the project's contributors collectively; it does not attribute the supplied archive or standard mathematical methods to the maintainer.
+PixelSpectrum-Lab is maintained by Brajesh Kumar. The MIT license applies to the independently authored software and associated documentation in this repository for which the project can grant rights. The MIT copyright notice names Brajesh Kumar for independently authored work; it does not attribute the supplied archive or standard mathematical methods to the maintainer.
 
 The previously supplied Image.zip and all its original scripts, report, photographs, textbook figures and outputs remain outside this repository and distribution. Their authorship and redistribution rights are not established. The repository license does not grant rights to those materials.
 
