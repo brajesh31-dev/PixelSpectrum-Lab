@@ -33,3 +33,30 @@ Compression encodes temporary PNG and JPEG files with imwrite, counts bytes with
 The browser operates on a fixed 128×128 RGB grid. Local decoded images are resized (aspect ratio may change), with transparency composited onto white. The independent JavaScript module implements FFT for a power-of-two grid, separable Gaussian, Sobel, morphology and SSD. Canvas encoders provide real Blob sizes; JPEG output is decoded for comparison. The template is sampled from the input, so this is a controlled matching demonstration rather than arbitrary template upload. Results include display clipping and 8-bit quantization; template export includes its white rectangle. The reported RGB difference compares raw computed arrays against the input, not necessarily the exported 8-bit image.
 
 No third-party JS library, server, analytics or remote processing endpoint is used. See [testing](TESTING.md), [setup](INSTALLATION.md), and [release gates](RELEASE.md).
+
+## From the sample to evidence
+
+```mermaid
+flowchart TD
+    Generated["Owned procedural scene"] --> M["MATLAB-compatible numeric package"]
+    Generated --> J["Independent JavaScript studio"]
+    Local["Optional trusted local image"] --> J
+    M --> MR["Raw arrays and measured codec output"]
+    J --> JR["Float results and measurements"]
+    MR --> A["Numerical assertions"]
+    JR --> A
+    JR --> P["Clipped and quantized canvas preview"]
+    P --> E["Optional PNG download"]
+```
+
+The two paths share neither code nor exact dimensions. Use a deterministic fixture in each runtime rather than comparing screenshots, especially for filtering near image edges. On the Octave side, keep raw signed high-pass results until after numerical assertions. On the browser side, report maximum reconstruction error from the computation rather than from exported pixels. An 8-bit rendering can look unchanged even when the underlying error is measurable.
+
+| Question | Inspect | Avoid |
+| --- | --- | --- |
+| Did a transform reconstruct the input? | Raw round-trip maximum absolute error and stated tolerance | Judging visual similarity between canvases |
+| Did the filter change the image? | Input values, filter parameters, border rule, and a difference metric | Treating a lower output range as an error by itself |
+| Where did a template match? | Top-left position and coordinate convention for that runtime | Comparing 1-based row/column with 0-based x/y directly |
+| How large is the compressed output? | Actual file or Blob byte counts alongside the raw reference definition | Treating memory usage as PNG size or compression as quality |
+| Which build is running? | Pages build marker and exact artifact verification | Assuming the newest source tag is also the deployed revision |
+
+The source bundle contains the lab and project guides. The Pages artifact contains only the allowlisted studio files, license, and build marker. Keep that boundary rather than publishing archives or fixtures merely to give the browser another sample.
