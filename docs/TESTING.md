@@ -29,7 +29,7 @@ python -m playwright install chromium
 python scripts/check_web.py
 ```
 
-Node tests independent numerical routines. Chromium checks stage the exact nine-file static artifact at the project subpath, including the MIT permission notice. They exercise every experiment, local PNG input, export, actual compression labels, distinct Gaussian outputs, FFT error, match coordinates, focus, reduced motion and two viewport widths. Request routing rejects unexpected requests and camera access is mocked to fail. The same script can verify live Pages by passing --live --expected-sha FULL_SHA.
+Node tests independent numerical routines. Chromium checks stage the exact nine-file static artifact at the project subpath, including the MIT permission notice. They exercise every experiment, local PNG input, export, actual compression labels, distinct Gaussian outputs, FFT error, match coordinates, focus, reduced motion and two viewport widths. A delayed-export fixture holds a real PNG encoder response, starts another experiment, and confirms that the requested file downloads without overwriting the newer status. The live check compares every served artifact file byte-for-byte against the checked-out revision. Request routing rejects unexpected requests and camera access is mocked to fail. The same script can verify live Pages by passing --live --expected-sha FULL_SHA.
 
 Security checks use CodeQL (JavaScript/TypeScript, Python, Actions; not MATLAB), Gitleaks reachable history and pip-audit of resolved browser tooling. These do not audit every native Octave/codec dependency or certify full accessibility. A static scope/link check does not establish source rights.
 
