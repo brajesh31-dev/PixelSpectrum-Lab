@@ -17,4 +17,21 @@ The parameter slider changes the selected experiment's gain, gamma, sigma, cutof
 
 The source resets to an original procedural scene. Optional PNG/JPEG/WebP input is limited to 8 MB before decoding and 4096 pixels per axis after decoding. Images are rescaled to a square 128×128 analysis grid, potentially distorting aspect ratio; transparency is composited onto white. The processed PNG contains the displayed result, including the template rectangle when applicable. No automatic persistence or network upload is implemented.
 
-The histogram is based on computed output grayscale values and has a text summary. Use the skip link and native keyboard controls; see [accessibility](ACCESSIBILITY.md). Staged desktop/mobile Chromium verification passed on earlier commits; the public deployment requires exact-SHA checks through [release process](RELEASE.md).
+## Export while comparing experiments
+
+An export captures the processed canvas when you press **Export PNG**. PNG
+encoding can take longer than switching experiments. The requested PNG still
+downloads if you switch tools or pick a new image, but its late completion
+does not replace the status for your newer experiment. Wait for the
+experiment to complete before exporting its result.
+
+```mermaid
+flowchart LR
+    Capture[Export captures the processed canvas] --> Encode[Encode PNG locally]
+    Encode --> Save[Download the requested image]
+    Save --> Check{Same input and experiment?}
+    Check -->|Yes| Announce[Announce the export]
+    Check -->|No| Preserve[Keep the newer status]
+```
+
+The histogram is based on computed output grayscale values and has a text summary. Use the skip link and native keyboard controls; see [accessibility](ACCESSIBILITY.md). Staged and deployed Chromium checks cover 17 operations at two viewport sizes. The hosted check validates the expected revision and compares each served file to that revision. See the [release process](RELEASE.md).
