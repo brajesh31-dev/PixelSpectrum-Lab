@@ -82,7 +82,18 @@ $("upload").onchange=async()=>{
   }catch(e){if(ticket===loadId)status("Local image rejected: "+e.message);}
 };
 $("export").onclick=async()=>{
-  try{const b=await encode(output,"image/png");const u=URL.createObjectURL(b);const a=document.createElement("a");a.href=u;a.download="pixelspectrum-result.png";a.click();setTimeout(()=>URL.revokeObjectURL(u),3000);status("Processed PNG exported.");}
-  catch(e){status("Export failed: "+e.message);}
+  const exportedRevision=revision,exportedSource=loadId;
+  const announce=message=>{
+    // Encoding is asynchronous. An explicit old download still completes,
+    // but it cannot overwrite the status for a newer image or experiment.
+    if(exportedRevision===revision&&exportedSource===loadId)status(message);
+  };
+  try{
+    const blob=await encode(output,"image/png"),url=URL.createObjectURL(blob);
+    const link=document.createElement("a");
+    link.href=url;link.download="pixelspectrum-result.png";link.click();
+    setTimeout(()=>URL.revokeObjectURL(url),3000);
+    announce("Processed PNG exported.");
+  }catch(error){announce("Export failed: "+error.message);}
 };
 run();
