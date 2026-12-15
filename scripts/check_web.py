@@ -10,6 +10,7 @@ from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright, expect
 from build_pages import build, FILES
 
+ROOT=Path(__file__).resolve().parents[1]
 LIVE="https://brajesh31-dev.github.io/PixelSpectrum-Lab/"
 OPERATIONS=("gray","rotate","log","gaussian","gamma","threshold","sobel","dilate","erode","spectrum","roundtrip","lowpass","red","green","blue","compression","template")
 
@@ -33,9 +34,10 @@ def verify(browser,url,sha,width,height):
     expect(page.locator("#status")).to_have_text("Experiment complete.")
     assert context.request.get(url+"build-info.json",max_redirects=0).json()=={"commit":sha,"scope":"client-only"}
     for name in FILES:
-        assert context.request.get(url+name,max_redirects=0).ok,name
-    license_text=context.request.get(url+"LICENSE",max_redirects=0).text()
-    assert license_text==(Path(__file__).resolve().parents[1]/"LICENSE").read_text(), "Deployed license notice differs"
+        response=context.request.get(url+name,max_redirects=0)
+        source=ROOT/name if name=="LICENSE" else ROOT/"web"/name
+        assert response.ok,name
+        assert response.body()==source.read_bytes(),f"Served bytes do not match source: {name}"
     page.keyboard.press("Tab")
     expect(page.locator(".skip")).to_be_focused()
     page.keyboard.press("Enter")
@@ -75,6 +77,23 @@ def verify(browser,url,sha,width,height):
         assert page.locator("#original").evaluate("(c)=>c.toDataURL()") != before
     page.locator("#sample").tap()
     expect(page.locator("#status")).to_have_text("Experiment complete.")
+    # Hold a real PNG encoder callback while a newer experiment takes over.
+    page.evaluate("""() => {
+      const canvas = document.querySelector('#processed');
+      const encode = canvas.toBlob.bind(canvas);
+      canvas.toBlob = (callback, ...options) => encode(blob => {
+        window.finishFixtureExport = () => callback(blob);
+      }, ...options);
+    }""")
+    page.locator("#export").click()
+    page.wait_for_function("() => typeof window.finishFixtureExport === 'function'")
+    page.locator("#operation").select_option("gray")
+    expect(page.locator("#status")).to_have_text("Experiment complete.")
+    with page.expect_download() as pending:
+        page.evaluate("window.finishFixtureExport()")
+    assert pending.value.suggested_filename=="pixelspectrum-result.png"
+    expect(page.locator("#status")).to_have_text("Experiment complete.")
+    page.evaluate("delete document.querySelector('#processed').toBlob")
     assert page.locator("#status").get_attribute("role")=="status"
     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
     assert page.evaluate("window.cameraCalls")==0
