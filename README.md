@@ -15,11 +15,25 @@ Maintained by **Brajesh Kumar**
 [![Dependency audit](https://github.com/brajesh31-dev/PixelSpectrum-Lab/actions/workflows/dependency-audit.yml/badge.svg)](https://github.com/brajesh31-dev/PixelSpectrum-Lab/actions/workflows/dependency-audit.yml)
 [![Secret scan](https://github.com/brajesh31-dev/PixelSpectrum-Lab/actions/workflows/secret-scan.yml/badge.svg)](https://github.com/brajesh31-dev/PixelSpectrum-Lab/actions/workflows/secret-scan.yml)
 
-[Documentation](docs/index.md) · [Quick start](docs/INSTALLATION.md) · [Algorithms](docs/ALGORITHMS.md) · [Browser studio](docs/BROWSER_STUDIO.md) · [MIT license](LICENSE)
+[Live browser studio](https://brajesh31-dev.github.io/PixelSpectrum-Lab/) · [v0.1.0 release](https://github.com/brajesh31-dev/PixelSpectrum-Lab/releases/tag/v0.1.0) · [Documentation](docs/index.md) · [Quick start](docs/INSTALLATION.md) · [Algorithms](docs/ALGORITHMS.md) · [Browser studio](docs/BROWSER_STUDIO.md) · [MIT license](LICENSE)
 
 </div>
 
 ---
+
+## 🧭 Contents
+
+- [The laboratory](#the-laboratory)
+- [Experiment atlas](#experiment-atlas)
+- [Quick start](#quick-start)
+- [Engineering architecture](#engineering-architecture)
+- [Verified numerical results](#verified-numerical-results)
+- [Browser experience and privacy](#browser-experience-and-privacy)
+- [Technology and verification matrix](#technology-and-verification-matrix)
+- [Project organization](#project-organization)
+- [Documentation center](#documentation-center)
+- [Contribute and report issues](#contribute-and-report-issues)
+- [License and provenance](#license-and-provenance)
 
 ## The laboratory
 
@@ -95,7 +109,9 @@ python -m http.server 8000 --bind 127.0.0.1
 
 Open http://localhost:8000/web/. Choose an experiment, adjust its parameter and run it. Compare input and output, inspect the histogram and numerical metrics, reset the procedural sample or select a trusted local image. Export the processed preview as PNG.
 
-GitHub Pages is enabled; the intended public URL is https://brajesh31-dev.github.io/PixelSpectrum-Lab/. Availability requires an exact-SHA deployment and live verification; the site is not yet claimed live.
+You can also open the [live client-only studio](https://brajesh31-dev.github.io/PixelSpectrum-Lab/). Its [build marker](https://brajesh31-dev.github.io/PixelSpectrum-Lab/build-info.json) identifies the deployed commit. The site and the [v0.1.0 source release](https://github.com/brajesh31-dev/PixelSpectrum-Lab/releases/tag/v0.1.0) are separate: Pages may reflect newer verified main changes while the release remains pinned.
+
+**First experiment:** use the default procedural sample, select FFT round trip, and read the maximum reconstruction error. A result below the test tolerance of 1e-12 shows that the transform and inverse recovered the numeric input. It is not an image-quality score and does not describe JPEG loss. Then select PNG/JPEG comparison to see measured compressed byte counts and how a different operation answers a different question.
 
 ## Engineering architecture
 
@@ -179,7 +195,7 @@ See [browser guide](docs/BROWSER_STUDIO.md), [privacy](docs/PRIVACY.md) and [acc
 | Image encoding | Native codecs / Canvas Blob | Actual output byte sizes |
 | Browser automation | Python and Playwright | Desktop and mobile viewport emulation |
 | Defensive analysis | CodeQL, pip-audit, Gitleaks | Selected languages, browser tooling, reachable history |
-| Publication | GitHub Actions / Pages | Exact static artifact; live verification pending |
+| Publication | GitHub Actions / Pages | [Hosted workflow](https://github.com/brajesh31-dev/PixelSpectrum-Lab/actions/workflows/pages.yml) verifies served artifact bytes and the exact commit |
 
 CodeQL analyzes JavaScript/TypeScript, Python and GitHub Actions, not MATLAB. Native Octave and codec dependencies require separate audit. Physical mobile devices, other browser engines and screen readers remain unverified.
 
@@ -206,7 +222,7 @@ PixelSpectrum-Lab/
 | [Installation](docs/INSTALLATION.md) | [Architecture](docs/ARCHITECTURE.md) | [Privacy](docs/PRIVACY.md) |
 | [Browser studio](docs/BROWSER_STUDIO.md) | [API reference](docs/API_REFERENCE.md) | [Source provenance](docs/PROVENANCE.md) |
 | [Troubleshooting](docs/TROUBLESHOOTING.md) | [Algorithms](docs/ALGORITHMS.md) | [Release gates](docs/RELEASE.md) |
-| [Accessibility](docs/ACCESSIBILITY.md) | [Testing](docs/TESTING.md) | [Draft release notes](docs/RELEASE_NOTES.md) |
+| [Accessibility](docs/ACCESSIBILITY.md) | [Testing](docs/TESTING.md) | [Preview release notes](docs/RELEASE_NOTES.md) |
 | [Support](SUPPORT.md) | [Project structure](docs/PROJECT_STRUCTURE.md) | [Roadmap](ROADMAP.md) |
 | [Documentation index](docs/index.md) | [Workflows](docs/WORKFLOWS.md) | [Changelog](CHANGELOG.md) |
 
