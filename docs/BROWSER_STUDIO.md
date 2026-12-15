@@ -35,3 +35,13 @@ flowchart LR
 ```
 
 The histogram is based on computed output grayscale values and has a text summary. Use the skip link and native keyboard controls; see [accessibility](ACCESSIBILITY.md). Staged and deployed Chromium checks cover 17 operations at two viewport sizes. The hosted check validates the expected revision and compares each served file to that revision. See the [release process](RELEASE.md).
+
+## Interpret one comparison at a time
+
+1. Reset to the procedural sample. Choose **FFT round trip** and read the reconstruction error in the measurement area. It uses the computed arrays before export.
+2. Choose **Gaussian comparison**. One output uses the narrower sigma and one the wider sigma. Raise the parameter and compare the two planes and the reported difference. They are not a before/after compression pair.
+3. Choose **PNG/JPEG comparison**. Confirm that both encoded sizes are reported in bytes. Reducing JPEG quality can lower the size while increasing loss; try a second quality setting before drawing a conclusion from one measurement.
+4. Choose **Template matching** with the default sample. Read the top-left zero-based x,y location. The outlined PNG export includes the display overlay; the original pixel matrix does not.
+5. Repeat using only the keyboard if you are investigating navigation, focus, or a control label. The original scene and numerics are still accessible without choosing a local file.
+
+The comparison metrics do not establish suitability for a scientific imaging workflow. A local image is resized and possibly composited, and the downsampled studio canvas is not intended to preserve the original acquisition or metadata.
