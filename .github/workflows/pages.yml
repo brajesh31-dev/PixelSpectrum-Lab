@@ -50,7 +50,7 @@ jobs:
       - run: python -m playwright install --with-deps chromium
       - run: python scripts/check_web.py
       - run: python scripts/build_pages.py "$RUNNER_TEMP/pixelspectrum-pages"
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v4
         with:
           path: ${{ runner.temp }}/pixelspectrum-pages
   deploy:
